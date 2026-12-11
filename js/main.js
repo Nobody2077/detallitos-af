@@ -8,7 +8,14 @@ const NUMERO_WHATSAPP = '59168179879'; // 591 + número, sin "+" ni espacios
 
 document.documentElement.classList.add('js');
 const slides = [...document.querySelectorAll('.slide')];
+
+// ---------- 0. El arco de cada foto ----------
+// El CSS necesita la proporción ancho/alto de cada foto para que la punta del arco sea un semicírculo perfecto.
+document.querySelectorAll('.foto img').forEach((img) => {
+  img.style.setProperty('--ar', (img.getAttribute('width') / img.getAttribute('height')).toFixed(3));
+});
 const chips = [...document.querySelectorAll('.categorias a')];
+const menosMovimiento = matchMedia('(prefers-reduced-motion: reduce)');
 
 // ---------- 1. La pantalla activa ----------
 // IntersectionObserver avisa cuando una pantalla ocupa más de la mitad: esa es la activa.
@@ -19,7 +26,8 @@ function activar(slide) {
   document.documentElement.dataset.cat = cat;                    // el CSS cambia el color con transición
   chips.forEach((c) => c.setAttribute('aria-current', String(c.dataset.cat === cat)));
   const chip = chips.find((c) => c.dataset.cat === cat);
-  chip?.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' }); // que se vea la categoría
+  // que se vea la categoría; sin deslizar animado si el teléfono pide reducir movimiento
+  chip?.scrollIntoView({ inline: 'center', block: 'nearest', behavior: menosMovimiento.matches ? 'auto' : 'smooth' });
   const color = getComputedStyle(document.documentElement).getPropertyValue('--c1').trim();
   document.querySelector('meta[name="theme-color"]').content = color; // la barra del navegador también cambia
 }
@@ -81,6 +89,9 @@ document.querySelectorAll('.js-pedir').forEach((boton) => boton.addEventListener
   foto.hidden = !img;
   if (img) foto.src = img.currentSrc || img.src;
   form.reset();
+  // la fecha no puede ser antes de hoy (fecha local del teléfono, no UTC)
+  const hoy = new Date();
+  form.fecha.min = `${hoy.getFullYear()}-${String(hoy.getMonth() + 1).padStart(2, '0')}-${String(hoy.getDate()).padStart(2, '0')}`;
   armarMensaje();
   ventana.showModal();
 }));

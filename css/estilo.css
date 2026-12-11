@@ -1,7 +1,7 @@
 /* Detallitos A&F · catálogo vivo y animado
    - Un color eléctrico por categoría (html[data-cat]); el fondo cambia suave al deslizar.
    - Movimiento con las reglas de Kowalski: solo transform y opacity, curva que frena suave, nada "linear"
-     salvo la cinta (que es movimiento constante), y nada si el teléfono pide reducir movimiento. */
+     y nada si el teléfono pide reducir movimiento. */
 :root {
   --frena: cubic-bezier(0.22, 1, 0.36, 1); /* arranca rápido y frena suave */
   --amarillo: #FFD23F;
@@ -9,7 +9,7 @@
   --script: "Great Vibes", cursive;
   --titulo: "Fredoka", system-ui, sans-serif;
   --texto: "DM Sans", system-ui, sans-serif;
-  --alto-barra: 104px;
+  --alto-barra: 112px;
   --c1: #7B2FF7; --c2: #FF3CAC;
 }
 html[data-cat="kpop"]   { --c1: #8A2BE2; --c2: #FF4FD8; }
@@ -35,7 +35,7 @@ h1, h2 { font-family: var(--titulo); font-weight: 700; line-height: .95; margin:
   will-change: transform;
 }
 .m1 { top: -30vmax; right: -25vmax; animation: flotar1 18s ease-in-out infinite alternate; }
-.m2 { bottom: -35vmax; left: -30vmax; opacity: .45; background-color: var(--amarillo); animation: flotar2 22s ease-in-out infinite alternate; }
+.m2 { bottom: -35vmax; left: -30vmax; opacity: .22; background-color: var(--amarillo); animation: flotar2 22s ease-in-out infinite alternate; }
 @keyframes flotar1 { to { transform: translate(-12vmax, 14vmax) scale(1.1); } }
 @keyframes flotar2 { to { transform: translate(14vmax, -10vmax) scale(.9); } }
 
@@ -56,13 +56,13 @@ html[data-cat="inicio"] .marca { opacity: 0; pointer-events: none; }
 }
 .categorias::-webkit-scrollbar { display: none; }
 .categorias a {
-  flex: none; padding: 7px 14px; border-radius: 999px; font-size: .88rem; font-weight: 700;
+  flex: none; display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px; font-size: .88rem; font-weight: 700;
   color: #fff; text-decoration: none; white-space: nowrap;
   background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.28);
   transition: background .25s var(--frena), color .25s var(--frena), transform .2s var(--frena);
 }
 .categorias a[aria-current="true"] { background: #fff; color: var(--tinta); }
-.categorias a:active { transform: scale(.96); }
+.categorias a:active { transform: scale(.96); transition-duration: .14s; }
 
 /* ---------- Feed vertical ---------- */
 .feed {
@@ -76,73 +76,73 @@ html[data-cat="inicio"] .marca { opacity: 0; pointer-events: none; }
   display: grid; overflow: hidden;
   grid-template-columns: minmax(0, 1fr); /* la columna nunca crece más que la pantalla */
 }
-.eyebrow {
-  margin: 0 0 8px; font-size: .78rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase;
-  color: var(--amarillo);
+/* F1: velo oscuro bajo la ficha. La mancha clara del fondo lavaba el texto (blanco 3:1, amarillo 2:1).
+   isolation: el velo (z-index -1) queda detrás del contenido de ESTA pantalla, pero encima del fondo. */
+.slide { isolation: isolate; }
+.ramo::before, .final::before {
+  content: ""; position: absolute; inset: auto 0 0; height: 60%; z-index: -1; pointer-events: none;
+  background: linear-gradient(to bottom, transparent, rgba(27,11,46,.5) 55%, rgba(27,11,46,.62));
 }
+.final::before { height: 100%; background: radial-gradient(70% 55% at 50% 50%, rgba(27,11,46,.42), transparent); }
 
 /* ---------- Portada ---------- */
-.portada { grid-template-rows: auto minmax(0, 1fr) auto auto; justify-items: center; text-align: center; gap: 8px; }
+/* La foto llena TODA la pantalla (como una historia) y el texto va abajo, encima de un degradado
+   que se funde con el color de la marca. Así impacta al abrir el link desde TikTok. */
+.portada { grid-template-rows: minmax(0, 1fr) auto auto; justify-items: center; text-align: center; gap: 8px; }
+.portada > * { position: relative; z-index: 1; }
+.portada-texto { grid-row: 2; text-shadow: 0 2px 14px rgba(0,0,0,.35); }
+.portada .desliza { grid-row: 3; }
+.portada > .portada-foto, .portada > .portada-velo { position: absolute; inset: 0; z-index: 0; }
+.portada-foto { width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 50% 30%; }
+.portada-velo {
+  /* arriba un poco oscuro (para la barra), al medio transparente (se ve el ramo), abajo el color de la marca */
+  background: linear-gradient(to bottom, rgba(27,11,46,.45) 0%, transparent 20%, transparent 34%, color-mix(in srgb, var(--c1) 70%, transparent) 55%, var(--c1) 74%);
+  transition: background .6s var(--frena);
+}
 .portada h1 { font-size: clamp(3.6rem, 16vw, 7rem); }
 .portada h1 .script { font-size: 1.15em; }
 .portada h1 .af { font-size: .32em; color: var(--amarillo); letter-spacing: .12em; vertical-align: middle; }
 .lema { margin: 6px 0 0; font-family: var(--titulo); font-size: clamp(1.3rem, 5vw, 1.9rem); font-weight: 500; }
 .lema b { color: var(--amarillo); font-weight: 700; }
 .bajada { margin: 10px auto 0; max-width: 36ch; font-size: 1rem; opacity: .92; }
-.abanico { position: relative; width: min(100%, 520px); height: 100%; min-height: 0; }
-.ab {
-  position: absolute; bottom: 4%; height: 82%; width: auto; aspect-ratio: 3 / 4; object-fit: cover;
-  border-radius: 22px; border: 3px solid rgba(255,255,255,.85);
-  box-shadow: 0 24px 50px -16px rgba(0,0,0,.55);
-}
-.ab1 { left: 2%; transform: rotate(-11deg); animation: balanceo 6s ease-in-out infinite alternate; }
-.ab3 { right: 2%; transform: rotate(11deg); animation: balanceo 7s ease-in-out infinite alternate-reverse; }
-.ab2 { left: 50%; height: 96%; bottom: 0; z-index: 2; transform: translateX(-50%); }
-@keyframes balanceo { to { translate: 0 -10px; } }
-.cinta {
-  width: 120vw; justify-self: center; margin-top: 4px; transform: rotate(-3deg);
-  background: var(--amarillo); color: var(--tinta); overflow: hidden;
-  box-shadow: 0 10px 30px -10px rgba(0,0,0,.4);
-}
-.cinta p {
-  margin: 0; padding: 9px 0; white-space: nowrap; width: max-content;
-  font-family: var(--titulo); font-weight: 700; font-size: 1.05rem; letter-spacing: .02em;
-  animation: cinta 26s linear infinite;
-}
-@keyframes cinta { to { transform: translateX(-50%); } }
 .desliza {
-  margin-top: 10px; color: #fff; text-decoration: none; font-weight: 700; font-size: .92rem;
+  margin-top: 6px; min-height: 44px; padding: 0 12px; color: #fff; text-decoration: none; font-weight: 700; font-size: .92rem;
   display: inline-flex; gap: 8px; align-items: center; opacity: .9;
 }
-.desliza span { display: inline-block; animation: subir 1.6s var(--frena) infinite; }
+.desliza svg { display: block; animation: subir 1.6s var(--frena) infinite; }
 @keyframes subir { 0% { transform: translateY(6px); opacity: 0; } 40% { opacity: 1; } 100% { transform: translateY(-8px); opacity: 0; } }
 
 /* ---------- Ramo ---------- */
 .ramo { grid-template-rows: minmax(0, 1fr) auto; gap: 14px; justify-items: center; }
 /* flex (no grid) para que el max-height: 100% de la foto se mida contra una altura definida */
 .foto { margin: 0; min-height: 0; height: 100%; width: 100%; display: flex; align-items: center; justify-content: center; overflow: visible; }
+/* ARCO de vitrina. Truco: border-radius elíptico «horizontal / vertical».
+   Arriba: 50% del ancho en horizontal y, en vertical, la misma medida expresada como % del ALTO.
+   Como cada foto tiene otra proporción, JS pone --ar = ancho/alto y aquí: vertical = 50% × ancho/alto.
+   Resultado: un semicírculo perfecto arriba en cualquier foto. Sin JS queda un arco aproximado (--ar: .8). */
 .foto img {
   max-height: 100%; width: auto; max-width: 100%; object-fit: cover;
-  border-radius: 28px; border: 3px solid rgba(255,255,255,.9);
-  box-shadow: 0 30px 60px -20px rgba(0,0,0,.6), 0 0 80px -10px var(--c2);
+  --ar: .8;
+  border-radius: 50% 50% 26px 26px / calc(50% * var(--ar)) calc(50% * var(--ar)) 26px 26px;
+  box-shadow: 0 34px 60px -24px rgba(0,0,0,.6), 0 12px 24px -12px rgba(0,0,0,.35);
 }
 .ficha { width: 100%; max-width: 520px; text-align: center; }
 .ficha h2 { font-size: clamp(2.4rem, 10vw, 4.4rem); margin-bottom: 10px; }
 .incluye { list-style: none; margin: 0 0 14px; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
-.incluye li { padding: 5px 12px; border-radius: 999px; font-size: .85rem; font-weight: 500; background: rgba(255,255,255,.18); border: 1px solid rgba(255,255,255,.3); }
+.incluye li { padding: 5px 12px; border-radius: 999px; font-size: .85rem; font-weight: 500; background: rgba(27,11,46,.32); border: 1px solid rgba(255,255,255,.28); }
 .acciones { display: flex; gap: 10px; justify-content: center; }
 .pedir {
   border: 0; border-radius: 999px; padding: 15px 30px;
   background: var(--amarillo); color: var(--tinta); font-weight: 700; font-size: 1.02rem;
   box-shadow: 0 6px 0 rgba(0,0,0,.22), 0 16px 30px -10px rgba(0,0,0,.4);
-  transition: transform .2s var(--frena), box-shadow .2s var(--frena);
+  transition: transform .14s var(--frena), box-shadow .14s var(--frena);
 }
-.pedir:hover { transform: translateY(-2px); }
+@media (hover: hover) and (pointer: fine) { .pedir:hover { transform: translateY(-2px); } }
 .pedir:active { transform: translateY(3px); box-shadow: 0 3px 0 rgba(0,0,0,.22); }
 .compartir {
-  width: 52px; height: 52px; border-radius: 50%; font-size: 1.3rem; font-weight: 700;
+  display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%;
   background: rgba(255,255,255,.2); border: 1px solid rgba(255,255,255,.4);
-  transition: transform .2s var(--frena), background .2s;
+  transition: transform .14s var(--frena), background .2s;
 }
 .compartir:active { transform: scale(.92); }
 :focus-visible { outline: 3px solid var(--amarillo); outline-offset: 3px; }
@@ -153,20 +153,20 @@ html[data-cat="inicio"] .marca { opacity: 0; pointer-events: none; }
 .final h2 .script { color: var(--amarillo); font-size: 1.15em; }
 .pedir.grande { margin-top: 22px; padding: 17px 32px; }
 .aviso { margin: 12px 0 0; font-size: .88rem; opacity: .85; }
-.redes { display: flex; flex-direction: column; gap: 6px; margin-top: 26px; font-size: .9rem; }
-.redes a { color: #fff; }
+.redes { display: flex; flex-direction: column; align-items: center; gap: 0; margin-top: 20px; font-size: .9rem; }
+.redes a { color: #fff; display: inline-flex; align-items: center; min-height: 44px; text-underline-offset: 3px; }
 
 /* ---------- Entradas (solo con JS: sin JS todo se ve quieto y completo) ---------- */
-.js .foto img, .js .ficha > *, .js .anima { opacity: 0; transform: translateY(18px); transition: opacity .45s var(--frena), transform .6s var(--frena); }
+.js .foto img, .js .ficha > *, .js .anima { opacity: 0; transform: translateY(18px); transition: opacity .35s var(--frena), transform .45s var(--frena); }
 .js .foto img { transform: translateY(26px) scale(.94); }
 .js .activa .foto img, .js .activa .ficha > *, .js .activa .anima { opacity: 1; transform: none; }
 /* uno tras otro: el texto entra un poquito después de la foto */
-.js .ficha > :nth-child(1), .js .e1 { transition-delay: .12s; }
-.js .ficha > :nth-child(2), .js .e2 { transition-delay: .18s; }
-.js .ficha > :nth-child(3), .js .e3 { transition-delay: .24s; }
-.js .ficha > :nth-child(4), .js .e4 { transition-delay: .30s; }
-.js .portada .ab { opacity: 0; transition: opacity .6s var(--frena) .2s, translate .7s var(--frena) .2s; translate: 0 40px; }
-.js .portada.activa .ab { opacity: 1; translate: 0 0; }
+.js .ficha > :nth-child(1), .js .e1 { transition-delay: .08s; }
+.js .ficha > :nth-child(2), .js .e2 { transition-delay: .14s; }
+.js .ficha > :nth-child(3), .js .e3 { transition-delay: .2s; }
+.js .e4 { transition-delay: .26s; }
+.js .portada-foto { opacity: 0; transform: scale(1.08); transition: opacity .8s var(--frena), transform 1.4s var(--frena); }
+.js .portada.activa .portada-foto { opacity: 1; transform: none; }
 
 /* ---------- Ventana del pedido ---------- */
 .pedido {
@@ -176,11 +176,10 @@ html[data-cat="inicio"] .marca { opacity: 0; pointer-events: none; }
 }
 .pedido::backdrop { background: rgba(27,11,46,.55); }
 .pedido form { padding: 22px; display: grid; gap: 16px; }
-.pedido .eyebrow { color: var(--c1); margin-bottom: 2px; }
 .pedido-cabeza { display: grid; grid-template-columns: 64px 1fr auto; gap: 14px; align-items: center; }
 .pedido-cabeza img { width: 64px; height: 80px; object-fit: cover; border-radius: 14px; }
 .pedido h2 { font-size: 1.8rem; }
-.cerrar { width: 40px; height: 40px; border-radius: 50%; border: 0; background: #F1ECF7; }
+.cerrar { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 0; background: #F1ECF7; color: var(--tinta); }
 .opciones { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .opciones legend, .campo > span { font-size: .85rem; font-weight: 700; margin-bottom: 8px; padding: 0; }
 .campo i { font-style: normal; font-weight: 400; color: #6E6380; }
@@ -192,8 +191,8 @@ html[data-cat="inicio"] .marca { opacity: 0; pointer-events: none; }
 .campo { display: grid; }
 .campo input { font: inherit; color: var(--tinta); background: #F7F4FB; border: 2px solid #ECE5F5; border-radius: 14px; padding: 11px 14px; }
 .campo input:focus { outline: none; border-color: var(--c1); }
-.whatsapp { display: block; text-align: center; text-decoration: none; font-weight: 700; padding: 15px; border-radius: 999px; background: #1FA855; color: #fff; }
-.whatsapp:hover { background: #188E47; }
+.whatsapp { display: block; text-align: center; text-decoration: none; font-weight: 700; padding: 15px; border-radius: 999px; background: #137A3C; color: #fff; }
+.whatsapp:hover { background: #0F6532; }
 .pedido .aviso { margin: -6px 0 0; text-align: center; color: #6E6380; opacity: 1; }
 .pedido[open] { animation: entrar .4s var(--frena); }
 @keyframes entrar { from { opacity: 0; transform: translateY(30px) scale(.97); } }
@@ -208,7 +207,9 @@ html[data-cat="inicio"] .marca { opacity: 0; pointer-events: none; }
 
 /* ---------- Pantallas grandes ---------- */
 @media (min-width: 900px) {
-  :root { --alto-barra: 76px; }
+  :root { --alto-barra: 80px; }
+  /* en PC la ficha va a la derecha: el velo también */
+  .ramo::before { inset: 0 0 0 auto; width: 55%; height: auto; background: linear-gradient(to right, transparent, rgba(27,11,46,.42) 45%); }
   .barra { flex-direction: row; justify-content: space-between; padding: 14px 40px; }
   .marca-nombre { font-size: 2.3rem; }
   .categorias { padding: 2px; }
@@ -216,8 +217,13 @@ html[data-cat="inicio"] .marca { opacity: 0; pointer-events: none; }
   .portada { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto auto; text-align: left; justify-items: start; align-items: center; column-gap: 40px; }
   .portada-texto { grid-row: 1; }
   .portada .bajada { margin-left: 0; }
-  .abanico { grid-row: 1; grid-column: 2; height: 68svh; justify-self: center; }
-  .cinta, .desliza { grid-column: 1 / -1; justify-self: center; }
+  /* en PC la foto ocupa la mitad derecha y se funde hacia el texto (estirarla a 1440 px la pixelaría) */
+  .portada { grid-template-rows: minmax(0, 1fr) auto; }
+  .portada-texto { grid-row: 1; grid-column: 1; text-shadow: none; }
+  .portada .desliza { grid-row: 2; }
+  .portada > .portada-foto { left: 42%; width: 58%; -webkit-mask-image: linear-gradient(to right, transparent, #000 38%); mask-image: linear-gradient(to right, transparent, #000 38%); }
+  .portada-velo { background: linear-gradient(to bottom, rgba(27,11,46,.35), transparent 18%, transparent 70%, color-mix(in srgb, var(--c1) 80%, transparent)); }
+  .desliza { grid-column: 1 / -1; justify-self: center; }
   .ramo { grid-template-columns: 1.1fr 1fr; grid-template-rows: minmax(0, 1fr); align-items: center; gap: 5vw; }
   .foto { height: calc(100svh - var(--alto-barra) - 60px); }
   .ficha { text-align: left; }
@@ -229,10 +235,9 @@ html[data-cat="inicio"] .marca { opacity: 0; pointer-events: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .mancha, .ab1, .ab3, .cinta p, .desliza span { animation: none; }
+  .mancha, .desliza svg { animation: none; }
   .js .foto img, .js .ficha > *, .js .anima { opacity: 1; transform: none; transition: none; }
-  .js .portada .ab { opacity: 1; translate: none; transition: none; }
-  .ab1 { transform: rotate(-11deg); } .ab3 { transform: rotate(11deg); } .ab2 { transform: translateX(-50%); }
+  .js .portada-foto { opacity: 1; transform: none; transition: none; }
   .fondo, .mancha { transition: none; }
   .pedido[open] { animation: none; }
 }
