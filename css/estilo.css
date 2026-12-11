@@ -333,3 +333,10 @@ html[data-tema="navidad"] .barra::after {
 @media (prefers-reduced-motion: reduce) {
   html[data-tema="navidad"] .barra::before, html[data-tema="navidad"] .barra::after { animation: none; }
 }
+
+/* ---------- Insignia «Powered by Netlify» (obligatoria en el plan gratis) ----------
+   Netlify la inyecta como <iframe> abajo a la derecha (~197×64 px) y tapaba «Pedir este ramo».
+   No se oculta (rompería las condiciones del plan): si existe, el contenido sube para dejarle su espacio.
+   Sin insignia (otro hosting o dominio pagado) esto no se aplica solo. */
+body:has(> iframe) .slide { padding-bottom: 92px; }
+body:has(> iframe) .toast { bottom: 96px; }
