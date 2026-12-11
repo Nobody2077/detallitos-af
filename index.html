@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="es" data-cat="inicio">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Detallitos A&amp;F · Ramos y detalles hechos a mano · La Paz – El Alto</title>
+  <meta name="description" content="Ramos K-pop, de superhéroes, con autitos para él y rosas eternas, hechos a mano. Mira el catálogo y pide el tuyo por WhatsApp. La Paz – El Alto.">
+  <meta name="theme-color" content="#7B2FF7">
+  <meta property="og:title" content="Detallitos A&amp;F · Quiere y regala de corazón">
+  <meta property="og:description" content="Ramos y detalles hechos a mano. Mira el catálogo y pide el tuyo por WhatsApp.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://nobody2077.github.io/detallitos-af/">
+  <meta property="og:image" content="https://nobody2077.github.io/detallitos-af/img/compartir.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <link rel="icon" href="img/icono.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Fredoka:wght@500;600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+  <!-- fondo vivo: un color por categoría + dos manchas de luz que flotan lento -->
+  <div class="fondo" aria-hidden="true"><span class="mancha m1"></span><span class="mancha m2"></span></div>
+
+  <header class="barra">
+    <a class="marca" href="#inicio" aria-label="Detallitos A&amp;F, inicio">
+      <span class="marca-nombre">Detallitos</span><span class="marca-af">A&amp;F</span>
+    </a>
+    <nav class="categorias" aria-label="Categorías">
+      <a href="#kpop-gigante" data-cat="kpop">K-pop</a>
+      <a href="#heroe-arana" data-cat="heroes">Superhéroes</a>
+      <a href="#el-turbo" data-cat="el">Para él</a>
+      <a href="#rosas-mariposa" data-cat="rosas">Rosas eternas</a>
+      <a href="#a-tu-gusto" data-cat="final">A tu gusto</a>
+    </nav>
+  </header>
+
+  <!--
+    EL FEED: una pantalla por ramo y se desliza hacia ARRIBA, como TikTok (scroll vertical nativo + scroll-snap).
+    PARA AGREGAR UN RAMO: copia un <section class="slide ramo"> completo y cambia id, data-cat, data-ramo, foto,
+    nombre y lo que incluye. data-cat decide el color del fondo: kpop, heroes, el, rosas.
+    Cada ramo tiene su propio link: …/#kpop-gigante (para mandarlo directo por WhatsApp o ponerlo en un video).
+  -->
+  <main class="feed" id="feed">
+
+    <section class="slide portada" id="inicio" data-cat="inicio">
+      <div class="portada-texto">
+        <p class="eyebrow anima e1">Hecho a mano · La Paz – El Alto</p>
+        <h1 class="anima e2"><span class="script">Detallitos</span> <span class="af">A&amp;F</span></h1>
+        <p class="lema anima e3">Quiere y regala <b>de corazón</b></p>
+        <p class="bajada anima e4">Ramos K-pop, de superhéroes, con autitos para él y rosas eternas. Todos se arman a tu gusto.</p>
+      </div>
+      <div class="abanico" aria-hidden="true">
+        <img class="ab ab1" src="img/fotos/heroe-arana.webp" alt="" width="598" height="1200">
+        <img class="ab ab2" src="img/fotos/kpop-gigante.webp" alt="" width="900" height="1014">
+        <img class="ab ab3" src="img/fotos/el-celeste.webp" alt="" width="900" height="992">
+      </div>
+      <div class="cinta" aria-hidden="true"><p>Graduaciones ✦ Cumpleaños ✦ San Valentín ✦ Aniversarios ✦ Para él ✦ K-pop ✦ Graduaciones ✦ Cumpleaños ✦ San Valentín ✦ Aniversarios ✦ Para él ✦ K-pop ✦ </p></div>
+      <a class="desliza" href="#kpop-gigante">Desliza para ver los ramos <span aria-hidden="true">↑</span></a>
+    </section>
+
+    <!-- ===== K-POP ===== -->
+    <section class="slide ramo" id="kpop-gigante" data-cat="kpop" data-ramo="Ramo Gigante K-pop">
+      <figure class="foto"><img src="img/fotos/kpop-gigante.webp" alt="Ramo grande lila con muchos peluches, fotocards, rosas lilas y luces" width="900" height="1014"></figure>
+      <div class="ficha">
+        <p class="eyebrow">K-pop</p>
+        <h2>Ramo Gigante</h2>
+        <ul class="incluye"><li>Muchos peluches</li><li>Fotocards</li><li>Rosas lilas</li><li>Con luces</li></ul>
+        <div class="acciones"><button class="pedir js-pedir">Pedir este ramo</button><button class="compartir js-compartir" aria-label="Compartir este ramo">↗</button></div>
+      </div>
+    </section>
+    <section class="slide ramo" id="kpop-lavanda" data-cat="kpop" data-ramo="Ramo Lavanda">
+      <figure class="foto"><img src="img/fotos/kpop-lavanda.webp" alt="Ramo lila con peluches pequeños, fotocards, rosas lilas con perla, corona dorada y banda Feliz Graduación" width="800" height="1200" loading="lazy"></figure>
+      <div class="ficha">
+        <p class="eyebrow">K-pop · Graduación</p>
+        <h2>Ramo Lavanda</h2>
+        <ul class="incluye"><li>Peluches pequeños</li><li>Fotocards</li><li>Rosas con perla</li><li>Corona</li><li>Banda con tu frase</li></ul>
+        <div class="acciones"><button class="pedir js-pedir">Pedir este ramo</button><button class="compartir js-compartir" aria-label="Compartir este ramo">↗</button></div>
+      </div>
+    </section>
+    <section class="slide ramo" id="kpop-algodon" data-cat="kpop" data-ramo="Ramo Algodón">
+      <figure class="foto"><img src="img/fotos/kpop-algodon.webp" alt="Ramo fucsia con peluche de felpa rosada, fotocards, rosas lilas, corona y banda Feliz Graduación" width="720" height="1040" loading="lazy"></figure>
+      <div class="ficha">
+        <p class="eyebrow">K-pop · Graduación</p>
+        <h2>Ramo Algodón</h2>
+        <ul class="incluye"><li>Peluche de felpa</li><li>Fotocards</li><li>Rosas lilas</li><li>Corona</li><li>Banda con tu frase</li></ul>
+        <div class="acciones"><button class="pedir js-pedir">Pedir este ramo</button><button class="compartir js-compartir" aria-label="Compartir este ramo">↗</button></div>
+      </div>
+    </section>
+    <section class="slide ramo" id="kpop-caramelo" data-cat="kpop" data-ramo="Ramo Caramelo">
+      <figure class="foto"><img src="img/fotos/kpop-caramelo.webp" alt="Ramo rosa claro con peluche de felpa, fotocards, rosas lilas, corona y moño dorado" width="580" height="960" loading="lazy"></figure>
+      <div class="ficha">
+        <p class="eyebrow">K-pop · Graduación</p>
+        <h2>Ramo Caramelo</h2>
+        <ul class="incluye"><li>Peluche de felpa</li><li>Fotocards</li><li>Rosas lilas</li><li>Corona</li><li>Moño dorado</li></ul>
+        <div class="acciones"><button class="pedir js-pedir">Pedir este ramo</button><button class="compartir js-compartir" aria-label="Compartir este ramo">↗</button></div>
+      </div>
+    </section>
+
+    <!-- ===== SUPERHÉROES ===== -->
+    <section class="slide ramo" id="heroe-arana" data-cat="heroes" data-ramo="Ramo Arácnido">
+      <figure class="foto"><img src="img/fotos/heroe-arana.webp" alt="Ramo negro y rojo con una flor de limpiapipas con cara de superhéroe arácnido" width="598" height="1200" loading="lazy"></figure>
+      <div class="ficha">
+        <p class="eyebrow">Superhéroes</p>
+        <h2>Ramo Arácnido</h2>
+        <ul class="incluye"><li>Flor tejida a mano</li><li>Papel negro y dorado</li><li>Detalles rojos</li></ul>
+        <div class="acciones"><button class="pedir js-pedir">Pedir este ramo</button><button class="compartir js-compartir" aria-label="Compartir este ramo">↗</button></div>
+      </div>
+    </section>
+    <section class="slide ramo" id="heroe-murcielago" data-cat="heroes" data-ramo="Ramo Murciélago">
+      <figure class="foto"><img src="img/fotos/heroe-murcielago.webp" alt="Ramo negro con un superhéroe murciélago de limpiapipas, tulipanes amarillos y florcitas" width="900" height="933" loading="lazy"></figure>
+      <div class="ficha">
+        <p class="eyebrow">Superhéroes</p>
+        <h2>Ramo Murciélago</h2>
+        <ul class="incluye"><li>Héroe tejido a mano</li><li>Tulipanes amarillos</li><li>Florcitas</li><li>Papel negro</li></ul>
+        <div class="acciones"><button class="pedir js-pedir">Pedir este ramo</button><button class="compartir js-compartir" aria-label="Compartir este ramo">↗</button></div>
+      </div>
+    </section>
+
+    <!-- ===== PARA ÉL ===== -->
+    <section class="slide ramo" id="el-turbo" data-cat="el" data-ramo="Ramo Turbo">
+      <figure class="foto"><img src="img/fotos/el-celeste.webp" alt="Ramo celeste con un autito de colección rojo y una rosa azul" width="900" height="992" loading="lazy"></figure>
+      <div class="ficha">
+        <p class="eyebrow">Para él</p>
+        <h2>Ramo Turbo</h2>
+        <ul class="incluye"><li>Autito de colección</li><li>Rosa eterna azul</li><li>Papel celeste</li></ul>
+        <div class="acciones"><button class="pedir js-pedir">Pedir este ramo</button><button class="compartir js-compartir" aria-label="Compartir este ramo">↗</button></div>
+      </div>
+    </section>
+    <section class="slide ramo" id="el-dorado" data-cat="el" data-ramo="Ramo Dorado">
+      <figure class="foto"><img src="img/fotos/el-dorado.webp" alt="Ramo negro y dorado con un autito de colección y una rosa azul" width="900" height="908" loading="lazy"></figure>
+      <div class="ficha">
+        <p class="eyebrow">Para él</p>
+        <h2>Ramo Dorado</h2>
+        <ul class="incluye"><li>Autito de colección</li><li>Rosa eterna azul</li><li>Papel negro y dorado</li></ul>
+        <div class="acciones"><button class="pedir js-pedir">Pedir este ramo</button><button class="compartir js-compartir" aria-label="Compartir este ramo">↗</button></div>
+      </div>
+    </section>
+    <section class="slide ramo" id="el-nocturno" data-cat="el" data-ramo="Ramo Nocturno">
+      <figure class="foto"><img src="img/fotos/el-negro.webp" alt="Ramo negro con un autito de colección, una rosa azul y moño celeste" width="900" height="999" loading="lazy"></figure>
+      <div class="ficha">
+        <p class="eyebrow">Para él</p>
+        <h2>Ramo Nocturno</h2>
+        <ul class="incluye"><li>Autito de colección</li><li>Rosa eterna azul</li><li>Moño celeste</li></ul>
+        <div class="acciones"><button class="pedir js-pedir">Pedir este ramo</button><button class="compartir js-compartir" aria-label="Compartir este ramo">↗</button></div>
+      </div>
+    </section>
+
+    <!-- ===== ROSAS ETERNAS ===== -->
+    <section class="slide ramo" id="rosas-mariposa" data-cat="rosas" data-ramo="Ramo Mariposa Azul">
+      <figure class="foto"><img src="img/fotos/rosas-mariposa.webp" alt="Ramo de rosas eternas azules con mariposa dorada y papel negro" width="900" height="858" loading="lazy"></figure>
+      <div class="ficha">
+        <p class="eyebrow">Rosas eternas</p>
+        <h2>Mariposa Azul</h2>
+        <ul class="incluye"><li>Rosas eternas azules</li><li>Mariposa dorada</li><li>Papel negro</li></ul>
+        <div class="acciones"><button class="pedir js-pedir">Pedir este ramo</button><button class="compartir js-compartir" aria-label="Compartir este ramo">↗</button></div>
+      </div>
+    </section>
+    <section class="slide ramo" id="rosas-peluche" data-cat="rosas" data-ramo="Ramo Peluche y Rosas">
+      <figure class="foto"><img src="img/fotos/rosas-peluche.webp" alt="Ramo gris con un peluche blanco y negro, rosas azules y moño celeste" width="900" height="908" loading="lazy"></figure>
+      <div class="ficha">
+        <p class="eyebrow">Rosas eternas</p>
+        <h2>Peluche y Rosas</h2>
+        <ul class="incluye"><li>Peluche</li><li>Rosas azules</li><li>Moño celeste</li></ul>
+        <div class="acciones"><button class="pedir js-pedir">Pedir este ramo</button><button class="compartir js-compartir" aria-label="Compartir este ramo">↗</button></div>
+      </div>
+    </section>
+
+    <!-- ===== A TU GUSTO ===== -->
+    <section class="slide final" id="a-tu-gusto" data-cat="final" data-ramo="Ramo a mi gusto">
+      <div class="final-texto">
+        <p class="eyebrow anima e1">¿No ves el tuyo?</p>
+        <h2 class="anima e2">Lo armamos<br><span class="script">a tu gusto</span></h2>
+        <p class="bajada anima e3">Tu grupo favorito, tu superhéroe, tus colores y la frase que quieras. Cuéntanos la ocasión y armamos un detalle único.</p>
+        <button class="pedir grande js-pedir anima e4">Pedir un ramo personalizado</button>
+        <p class="aviso anima e4">Los precios y la entrega se coordinan por WhatsApp.</p>
+        <p class="redes anima e4">
+          <a href="https://www.tiktok.com/@detallitos_regala_de_cor" target="_blank" rel="noopener">TikTok @detallitos_regala_de_cor</a>
+          <a href="https://wa.me/59168179879" target="_blank" rel="noopener">WhatsApp 681 79879</a>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <!-- PEDIDO: <dialog> nativo. Todo es opcional; con un toque ya se puede enviar. -->
+  <dialog class="pedido" id="pedido" aria-labelledby="tituloPedido">
+    <form method="dialog" id="formPedido">
+      <div class="pedido-cabeza">
+        <img id="pedidoFoto" src="data:," alt="" width="64" height="80">
+        <div><p class="eyebrow">Tu pedido</p><h2 id="tituloPedido">Ramo</h2></div>
+        <button class="cerrar" value="cerrar" aria-label="Cerrar" formnovalidate>✕</button>
+      </div>
+      <fieldset class="opciones">
+        <legend>Ocasión</legend>
+        <label><input type="radio" name="ocasion" value="Graduación"><span>Graduación</span></label>
+        <label><input type="radio" name="ocasion" value="Cumpleaños"><span>Cumpleaños</span></label>
+        <label><input type="radio" name="ocasion" value="Aniversario"><span>Aniversario</span></label>
+        <label><input type="radio" name="ocasion" value="San Valentín"><span>San Valentín</span></label>
+        <label><input type="radio" name="ocasion" value="Otra"><span>Otra</span></label>
+      </fieldset>
+      <label class="campo"><span>Grupo, idol o personaje <i>(opcional)</i></span>
+        <input name="grupo" type="text" maxlength="60" autocomplete="off" placeholder="Ej.: su grupo favorito"></label>
+      <label class="campo"><span>Frase de la banda <i>(opcional)</i></span>
+        <input name="frase" type="text" maxlength="40" autocomplete="off" placeholder="Ej.: Feliz graduación, Andrea"></label>
+      <label class="campo"><span>¿Para cuándo lo necesitas? <i>(opcional)</i></span>
+        <input name="fecha" type="date"></label>
+      <a class="whatsapp" id="enviar" href="https://wa.me/59168179879" target="_blank" rel="noopener">Enviar por WhatsApp</a>
+      <p class="aviso">Te respondemos con el precio y coordinamos la entrega.</p>
+    </form>
+  </dialog>
+
+  <p class="toast" id="toast" role="status" aria-live="polite"></p>
+  <script src="js/main.js"></script>
+</body>
+</html>
