@@ -20,6 +20,8 @@ html[data-cat="rosas"]  { --c1: #0E7C8C; --c2: #3D5AFE; }
 html[data-cat="final"]  { --c1: #C2185B; --c2: #7B2FF7; }
 
 * { box-sizing: border-box; }
+/* «hidden» debe ganarle SIEMPRE a cualquier display (si no, img { display:block } muestra imágenes rotas) */
+[hidden] { display: none !important; }
 html, body { margin: 0; height: 100%; }
 body { color: #fff; font-family: var(--texto); line-height: 1.45; overflow: hidden; background: var(--tinta); }
 img { display: block; max-width: 100%; }
@@ -207,8 +209,10 @@ html[data-cat="inicio"] .marca { opacity: 0; pointer-events: none; }
 }
 .pedido::backdrop { background: rgba(27,11,46,.55); }
 .pedido form { padding: 22px; display: grid; gap: 16px; }
-.pedido-cabeza { display: grid; grid-template-columns: 64px 1fr auto; gap: 14px; align-items: center; }
+.pedido-cabeza { display: grid; grid-template-columns: auto 1fr auto; gap: 14px; align-items: center; }
 .pedido-cabeza img { width: 64px; height: 80px; object-fit: cover; border-radius: 14px; }
+/* el foco va al título al abrir (para lectores de pantalla), sin anillo amarillo visible */
+#tituloPedido:focus { outline: none; }
 .pedido h2 { font-size: 1.8rem; }
 .cerrar { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 0; background: #F1ECF7; color: var(--tinta); }
 .opciones { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }

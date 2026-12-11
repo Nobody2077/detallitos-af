@@ -191,8 +191,8 @@
   <dialog class="pedido" id="pedido" aria-labelledby="tituloPedido">
     <form method="dialog" id="formPedido">
       <div class="pedido-cabeza">
-        <img id="pedidoFoto" src="data:," alt="" width="64" height="80">
-        <h2 id="tituloPedido">Ramo</h2>
+        <img id="pedidoFoto" alt="" width="64" height="80" hidden>
+        <h2 id="tituloPedido" tabindex="-1" autofocus>Ramo</h2>
         <button class="cerrar" value="cerrar" aria-label="Cerrar" formnovalidate><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
       </div>
       <fieldset class="opciones">

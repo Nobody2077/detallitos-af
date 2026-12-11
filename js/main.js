@@ -88,7 +88,8 @@ document.querySelectorAll('.js-pedir').forEach((boton) => boton.addEventListener
   ramoElegido = slide.dataset.ramo;
   linkRamo = slide.classList.contains('ramo') ? `${location.origin}${location.pathname}#${slide.id}` : '';
   titulo.textContent = ramoElegido;
-  const img = slide.querySelector('.foto img');
+  // la foto del ramo; en «Graduación» usa el ramo del medio; en «A tu gusto» no hay foto y la miniatura se oculta
+  const img = slide.querySelector('.foto img, .trio .t2');
   foto.hidden = !img;
   if (img) foto.src = img.currentSrc || img.src;
   form.reset();
@@ -97,6 +98,7 @@ document.querySelectorAll('.js-pedir').forEach((boton) => boton.addEventListener
   form.fecha.min = `${hoy.getFullYear()}-${String(hoy.getMonth() + 1).padStart(2, '0')}-${String(hoy.getDate()).padStart(2, '0')}`;
   armarMensaje();
   ventana.showModal();
+  titulo.focus(); // sin esto el navegador enfoca la ✕ y le dibuja el anillo de foco
 }));
 ventana.addEventListener('click', (e) => { if (e.target === ventana) ventana.close(); }); // tocar fuera cierra
 
