@@ -1,0 +1,13 @@
+/* GORRITO NAVIDEÑO (guardado, NO se carga en la página)
+   Dibuja un gorro de Papá Noel sobre la «D» de «Detallitos» (logo de arriba y título de la portada).
+   Para volver a usarlo: copia este bloque al final de css/estilo.css (dentro del tema navidad).
+   El HTML ya tiene la clase «gorro» en los dos «Detallitos», así que no hay que tocar index.html.
+   Ajustes: left/top mueven el gorro, width/height lo agrandan, rotate lo inclina. */
+/* gorrito navideño sobre la «D» de Detallitos (SVG propio, dibujado aquí) */
+html[data-tema="navidad"] .gorro { position: relative; display: inline-block; }
+html[data-tema="navidad"] .gorro::before {
+  content: ""; position: absolute; left: -.16em; top: -.3em; width: .78em; height: .6em; pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 50'%3E%3Cpath d='M6 40C12 16 32 2 54 9c-8 5-11 14-9 24z' fill='%23D7263D'/%3E%3Cpath d='M30 9c9-2 17-2 24 0-8 5-11 14-9 24l-6 1c-2-10-4-18-9-25z' fill='%23B01530' opacity='.6'/%3E%3Ccircle cx='55' cy='10' r='7' fill='%23fff'/%3E%3Crect x='1' y='33' width='50' height='13' rx='6.5' fill='%23fff'/%3E%3C/svg%3E") no-repeat center / contain;
+  transform: rotate(-16deg); filter: drop-shadow(0 2px 2px rgba(0,0,0,.3));
+}
+
