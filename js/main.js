@@ -65,6 +65,7 @@ const titulo = document.getElementById('tituloPedido');
 const foto = document.getElementById('pedidoFoto');
 const enviar = document.getElementById('enviar');
 let ramoElegido = '';
+let linkRamo = ''; // link directo a la foto: así Ana sabe EXACTAMENTE cuál es (dos ramos pueden llamarse igual)
 
 function armarMensaje() {
   const datos = new FormData(form);
@@ -76,6 +77,7 @@ function armarMensaje() {
   if (grupo) lineas.push(`Grupo / idol / personaje: ${grupo}`);
   if (frase) lineas.push(`Frase de la banda: ${frase}`);
   if (fecha) lineas.push(`Lo necesito para: ${fecha.split('-').reverse().join('/')}`);
+  if (linkRamo) lineas.push(`Foto: ${linkRamo}`);
   lineas.push('¿Cuál sería el precio?');
   enviar.href = `https://wa.me/${NUMERO_WHATSAPP}?text=${encodeURIComponent(lineas.join('\n'))}`;
 }
@@ -84,6 +86,7 @@ form.addEventListener('input', armarMensaje);
 document.querySelectorAll('.js-pedir').forEach((boton) => boton.addEventListener('click', () => {
   const slide = boton.closest('.slide');
   ramoElegido = slide.dataset.ramo;
+  linkRamo = slide.classList.contains('ramo') ? `${location.origin}${location.pathname}#${slide.id}` : '';
   titulo.textContent = ramoElegido;
   const img = slide.querySelector('.foto img');
   foto.hidden = !img;

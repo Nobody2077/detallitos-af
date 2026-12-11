@@ -127,7 +127,8 @@ html[data-cat="inicio"] .marca { opacity: 0; pointer-events: none; }
   box-shadow: 0 34px 60px -24px rgba(0,0,0,.6), 0 12px 24px -12px rgba(0,0,0,.35);
 }
 .ficha { width: 100%; max-width: 520px; text-align: center; }
-.ficha h2 { font-size: clamp(2.4rem, 10vw, 4.4rem); margin-bottom: 10px; }
+/* los nombres ahora describen el ramo (más largos): un poco más chicos y en líneas parejas */
+.ficha h2 { font-size: clamp(2rem, 8.4vw, 3.6rem); margin-bottom: 10px; text-wrap: balance; }
 .incluye { list-style: none; margin: 0 0 14px; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
 .incluye li { padding: 5px 12px; border-radius: 999px; font-size: .85rem; font-weight: 500; background: rgba(27,11,46,.32); border: 1px solid rgba(255,255,255,.28); }
 .acciones { display: flex; gap: 10px; justify-content: center; }
