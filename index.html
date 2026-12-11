@@ -1,5 +1,7 @@
 <!DOCTYPE html>
-<html lang="es" data-cat="inicio">
+<!-- TEMA DE TEMPORADA: data-tema="navidad" viste toda la página de Navidad (colores, nieve, luces, gorrito).
+     Para quitarlo, borra data-tema="navidad" y la página vuelve a su estilo normal. -->
+<html lang="es" data-cat="inicio" data-tema="navidad">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -22,12 +24,15 @@
 <body>
   <!-- fondo vivo: un color por categoría + dos manchas de luz que flotan lento -->
   <div class="fondo" aria-hidden="true"><span class="mancha m1"></span><span class="mancha m2"></span></div>
+  <!-- nieve de temporada: solo se dibuja con el tema navidad (js/main.js) y va DETRÁS de los ramos -->
+  <canvas class="nieve" id="nieve" aria-hidden="true"></canvas>
 
   <header class="barra">
     <a class="marca" href="#inicio" aria-label="Detallitos A&amp;F, inicio">
-      <span class="marca-nombre">Detallitos</span><span class="marca-af">A&amp;F</span>
+      <span class="marca-nombre gorro">Detallitos</span><span class="marca-af">A&amp;F</span>
     </a>
     <nav class="categorias" aria-label="Categorías">
+      <a href="#graduacion" data-cat="graduacion">Graduación</a>
       <a href="#kpop-gigante" data-cat="kpop">K-pop</a>
       <a href="#heroe-arana" data-cat="heroes">Superhéroes</a>
       <a href="#el-turbo" data-cat="el">Para él</a>
@@ -49,11 +54,25 @@
       <img class="portada-foto" src="img/fotos/kpop-gigante.webp" alt="" width="900" height="1014" fetchpriority="high" aria-hidden="true">
       <div class="portada-velo" aria-hidden="true"></div>
       <div class="portada-texto">
-        <h1 class="anima e2"><span class="script">Detallitos</span> <span class="af">A&amp;F</span></h1>
+        <h1 class="anima e2"><span class="script gorro">Detallitos</span> <span class="af">A&amp;F</span></h1>
         <p class="lema anima e3">Quiere y regala <b>de corazón</b></p>
-        <p class="bajada anima e4">Ramos K-pop, de superhéroes, con autitos para él y rosas eternas, hechos a mano en La Paz y El Alto. Todos se arman a tu gusto.</p>
+        <p class="bajada anima e4">Ramos para <b>graduación</b> y <b>Navidad</b>, hechos a mano en La Paz y El Alto. K-pop, superhéroes, autitos y rosas eternas, todos a tu gusto.</p>
       </div>
-      <a class="desliza" href="#kpop-gigante">Desliza para ver los ramos <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a class="desliza" href="#graduacion">Desliza para ver los ramos <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </section>
+
+    <!-- ===== GRADUACIÓN (temporada fuerte): cualquier ramo se arma para graduación ===== -->
+    <section class="slide graduacion" id="graduacion" data-cat="graduacion" data-ramo="Ramo de graduación">
+      <div class="trio" aria-hidden="true">
+        <img class="t1" src="img/fotos/kpop-algodon.webp" alt="" width="720" height="1040" loading="lazy">
+        <img class="t2" src="img/fotos/kpop-lavanda.webp" alt="" width="800" height="1200" loading="lazy">
+        <img class="t3" src="img/fotos/kpop-caramelo.webp" alt="" width="580" height="960" loading="lazy">
+      </div>
+      <div class="grad-texto">
+        <h2 class="anima e1">Temporada de <span class="script">graduaciones</span></h2>
+        <p class="bajada anima e2">Cualquier ramo del catálogo se arma para graduación, con banda y la frase que quieras. Elige uno o pídelo a tu gusto.</p>
+        <div class="acciones anima e3"><button class="pedir js-pedir">Pedir ramo de graduación</button></div>
+      </div>
     </section>
 
     <!-- ===== K-POP ===== -->
@@ -178,7 +197,8 @@
       </div>
       <fieldset class="opciones">
         <legend>Ocasión</legend>
-        <label><input type="radio" name="ocasion" value="Graduación"><span>Graduación</span></label>
+        <label><input type="radio" name="ocasion" value="Graduación" checked><span>Graduación</span></label>
+        <label><input type="radio" name="ocasion" value="Navidad"><span>Navidad</span></label>
         <label><input type="radio" name="ocasion" value="Cumpleaños"><span>Cumpleaños</span></label>
         <label><input type="radio" name="ocasion" value="Aniversario"><span>Aniversario</span></label>
         <label><input type="radio" name="ocasion" value="San Valentín"><span>San Valentín</span></label>

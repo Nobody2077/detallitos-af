@@ -12,6 +12,7 @@
   --alto-barra: 112px;
   --c1: #7B2FF7; --c2: #FF3CAC;
 }
+html[data-cat="graduacion"] { --c1: #5B2BD6; --c2: #FFD23F; }
 html[data-cat="kpop"]   { --c1: #8A2BE2; --c2: #FF4FD8; }
 html[data-cat="heroes"] { --c1: #E0123F; --c2: #FF9A3C; }
 html[data-cat="el"]     { --c1: #1D4ED8; --c2: #00D1FF; }
@@ -148,6 +149,25 @@ html[data-cat="inicio"] .marca { opacity: 0; pointer-events: none; }
 .compartir:active { transform: scale(.92); }
 :focus-visible { outline: 3px solid var(--amarillo); outline-offset: 3px; }
 
+/* ---------- Graduación: tres ramos en arco, el del medio adelante ---------- */
+.graduacion { grid-template-rows: minmax(0, 1fr) auto; gap: 14px; justify-items: center; text-align: center; }
+.trio { position: relative; width: min(100%, 440px); height: 100%; min-height: 0; }
+.trio img {
+  position: absolute; bottom: 0; height: 66%; width: auto; aspect-ratio: 3 / 4; object-fit: cover;
+  border-radius: 50% 50% 22px 22px / 37.5% 37.5% 22px 22px; /* arco: vertical = 50% × 3/4 */
+  box-shadow: 0 30px 50px -22px rgba(0,0,0,.6), 0 10px 20px -10px rgba(0,0,0,.35);
+}
+.trio .t1 { left: -2%; transform: rotate(-9deg); transform-origin: bottom center; }
+.trio .t3 { right: -2%; transform: rotate(9deg); transform-origin: bottom center; }
+.trio .t2 { left: 50%; height: 84%; z-index: 1; transform: translateX(-50%); }
+.grad-texto { max-width: 520px; }
+.graduacion h2 { font-size: clamp(2.3rem, 9.5vw, 4.2rem); text-wrap: balance; }
+.graduacion h2 .script { display: block; margin-top: .12em; color: var(--amarillo); font-size: 1.2em; line-height: 1.1; }
+.graduacion .bajada { margin-top: 10px; }
+.graduacion .acciones { margin-top: 16px; }
+.js .trio img { opacity: 0; transition: opacity .35s var(--frena) .05s, translate .45s var(--frena) .05s; translate: 0 24px; }
+.js .graduacion.activa .trio img { opacity: 1; translate: 0 0; }
+
 /* ---------- Final ---------- */
 .final { place-items: center; text-align: center; }
 .final h2 { font-size: clamp(3rem, 13vw, 6rem); }
@@ -237,6 +257,9 @@ html[data-cat="inicio"] .marca { opacity: 0; pointer-events: none; }
   .desliza { grid-column: 1 / -1; justify-self: center; }
   .ramo { grid-template-columns: 1.1fr 1fr; grid-template-rows: minmax(0, 1fr); align-items: center; gap: 5vw; }
   .foto { height: calc(100svh - var(--alto-barra) - 60px); }
+  .graduacion { grid-template-columns: 1.1fr 1fr; grid-template-rows: minmax(0, 1fr); align-items: center; gap: 5vw; text-align: left; }
+  .trio { height: calc(100svh - var(--alto-barra) - 60px); width: min(100%, 560px); justify-self: center; }
+  .graduacion .acciones { justify-content: flex-start; }
   .ficha { text-align: left; }
   .incluye, .acciones { justify-content: flex-start; }
   .pedido { margin: auto; }
@@ -249,6 +272,66 @@ html[data-cat="inicio"] .marca { opacity: 0; pointer-events: none; }
   .mancha, .desliza svg { animation: none; }
   .js .foto img, .js .ficha > *, .js .anima { opacity: 1; transform: none; transition: none; }
   .js .portada-foto { opacity: 1; transform: none; transition: none; }
+  .js .trio img { opacity: 1; translate: none; transition: none; }
   .fondo, .mancha { transition: none; }
   .pedido[open] { animation: none; }
+}
+
+/* =====================================================================
+   TEMA DE TEMPORADA · NAVIDAD  (se activa con <html data-tema="navidad">)
+   Todo lo navideño vive aquí: para apagarlo basta quitar el atributo del HTML.
+   Paleta rojo navidad, verde pino y dorado; un tono por categoría para no perder la orientación.
+   ===================================================================== */
+html[data-tema="navidad"][data-cat="inicio"]     { --c1: #9B1028; --c2: #E0A526; }
+html[data-tema="navidad"][data-cat="graduacion"] { --c1: #15255F; --c2: #B3122E; } /* azul de toga + rojo navidad; el dorado lo ponen el título y los botones */
+html[data-tema="navidad"][data-cat="kpop"]       { --c1: #A3123A; --c2: #FF5C8A; }
+html[data-tema="navidad"][data-cat="heroes"]     { --c1: #0D5C3A; --c2: #D7263D; }
+html[data-tema="navidad"][data-cat="el"]         { --c1: #0B4A36; --c2: #2FA36B; }
+html[data-tema="navidad"][data-cat="rosas"]      { --c1: #143A66; --c2: #9FB8FF; }
+html[data-tema="navidad"][data-cat="final"]      { --c1: #A50E2A; --c2: #0D5C3A; }
+
+/* nieve: canvas fijo DETRÁS de las pantallas (las pantallas vienen después en el HTML y se pintan encima),
+   así cae sobre el fondo de color pero nunca tapa las fotos de los ramos */
+.nieve { display: none; position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+html[data-tema="navidad"] .nieve { display: block; }
+
+/* guirnalda de luces colgando del borde de arriba: dos tiras de focos que se turnan para titilar */
+html[data-tema="navidad"] { --alto-barra: 122px; }
+html[data-tema="navidad"] .barra { padding-top: 20px; }
+html[data-tema="navidad"] .barra::before,
+html[data-tema="navidad"] .barra::after {
+  content: ""; position: absolute; inset: 0 0 auto; height: 18px; pointer-events: none;
+  background-repeat: repeat-x;
+}
+html[data-tema="navidad"] .barra::before {
+  /* el cable + focos rojos y dorados */
+  background-image:
+    radial-gradient(circle at 50% 70%, #FF3B4E 0 3.5px, rgba(255,59,78,.35) 4.5px 7px, transparent 7.5px),
+    radial-gradient(circle at 50% 70%, #FFD23F 0 3.5px, rgba(255,210,63,.35) 4.5px 7px, transparent 7.5px),
+    linear-gradient(rgba(20,40,20,.9), rgba(20,40,20,.9));
+  background-size: 64px 18px, 64px 18px, 100% 1.5px;
+  background-position: 0 0, 32px 0, 0 6px;
+  animation: titilar 1.4s steps(2, jump-none) infinite alternate;
+}
+html[data-tema="navidad"] .barra::after {
+  /* focos verdes y celestes, desfasados */
+  background-image:
+    radial-gradient(circle at 50% 70%, #3DDC84 0 3.5px, rgba(61,220,132,.35) 4.5px 7px, transparent 7.5px),
+    radial-gradient(circle at 50% 70%, #6FD3FF 0 3.5px, rgba(111,211,255,.35) 4.5px 7px, transparent 7.5px);
+  background-size: 64px 18px, 64px 18px;
+  background-position: 16px 0, 48px 0;
+  animation: titilar 1.4s steps(2, jump-none) infinite alternate-reverse;
+}
+@keyframes titilar { from { opacity: 1; } to { opacity: .35; } }
+
+/* gorrito navideño sobre la «D» de Detallitos (SVG propio, dibujado aquí) */
+html[data-tema="navidad"] .gorro { position: relative; display: inline-block; }
+html[data-tema="navidad"] .gorro::before {
+  content: ""; position: absolute; left: -.16em; top: -.3em; width: .78em; height: .6em; pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 50'%3E%3Cpath d='M6 40C12 16 32 2 54 9c-8 5-11 14-9 24z' fill='%23D7263D'/%3E%3Cpath d='M30 9c9-2 17-2 24 0-8 5-11 14-9 24l-6 1c-2-10-4-18-9-25z' fill='%23B01530' opacity='.6'/%3E%3Ccircle cx='55' cy='10' r='7' fill='%23fff'/%3E%3Crect x='1' y='33' width='50' height='13' rx='6.5' fill='%23fff'/%3E%3C/svg%3E") no-repeat center / contain;
+  transform: rotate(-16deg); filter: drop-shadow(0 2px 2px rgba(0,0,0,.3));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-tema="navidad"] .barra::before, html[data-tema="navidad"] .barra::after { animation: none; }
 }

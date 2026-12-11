@@ -99,3 +99,46 @@ document.querySelectorAll('.js-pedir').forEach((boton) => boton.addEventListener
   ventana.showModal();
 }));
 ventana.addEventListener('click', (e) => { if (e.target === ventana) ventana.close(); }); // tocar fuera cierra
+
+// ---------- 4. Nieve de temporada (solo con <html data-tema="navidad">) ----------
+// Un <canvas> con copos que caen lento y se mecen. Es liviano: pocos copos, sin imágenes,
+// se pausa cuando la pestaña no se ve y no se dibuja si el teléfono pide reducir movimiento.
+(function nevar() {
+  const lienzo = document.getElementById('nieve');
+  if (!lienzo || document.documentElement.dataset.tema !== 'navidad' || menosMovimiento.matches) return;
+  const ctx = lienzo.getContext('2d');
+  const dpr = Math.min(window.devicePixelRatio || 1, 1.5); // nitidez suficiente sin gastar batería
+  let ancho = 0, alto = 0, copos = [];
+
+  function medir() {
+    ancho = innerWidth; alto = innerHeight;
+    lienzo.width = ancho * dpr; lienzo.height = alto * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const cantidad = Math.round(Math.min(90, ancho * alto / 9000)); // ~36 en celular, ~90 en PC
+    copos = Array.from({ length: cantidad }, () => nuevo(true));
+  }
+  function nuevo(enCualquierAltura) {
+    const r = 1 + Math.random() * 2.6; // los grandes parecen más cerca: caen más rápido y brillan más
+    return { x: Math.random() * ancho, y: enCualquierAltura ? Math.random() * alto : -6,
+             r, v: 18 + r * 14, fase: Math.random() * 6.28, a: .45 + r / 6 };
+  }
+  let antes = performance.now();
+  function cuadro(ahora) {
+    const dt = Math.min((ahora - antes) / 1000, .05); antes = ahora; // segundos desde el cuadro anterior
+    ctx.clearRect(0, 0, ancho, alto);
+    for (const c of copos) {
+      c.y += c.v * dt;
+      c.fase += dt * .9;
+      const x = c.x + Math.sin(c.fase) * 10 * (c.r / 3); // vaivén
+      if (c.y > alto + 6) Object.assign(c, nuevo(false));
+      ctx.globalAlpha = c.a;
+      ctx.beginPath(); ctx.arc(x, c.y, c.r, 0, 6.283); ctx.fillStyle = '#fff'; ctx.fill();
+    }
+    if (!document.hidden) requestAnimationFrame(cuadro);
+  }
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) { antes = performance.now(); requestAnimationFrame(cuadro); }
+  });
+  addEventListener('resize', medir);
+  medir(); requestAnimationFrame(cuadro);
+})();
