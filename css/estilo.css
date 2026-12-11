@@ -153,8 +153,18 @@ html[data-cat="inicio"] .marca { opacity: 0; pointer-events: none; }
 .final h2 .script { color: var(--amarillo); font-size: 1.15em; }
 .pedir.grande { margin-top: 22px; padding: 17px 32px; }
 .aviso { margin: 12px 0 0; font-size: .88rem; opacity: .85; }
-.redes { display: flex; flex-direction: column; align-items: center; gap: 0; margin-top: 20px; font-size: .9rem; }
-.redes a { color: #fff; display: inline-flex; align-items: center; min-height: 44px; text-underline-offset: 3px; }
+/* pastillas de redes: mismo radio que los botones, color de cada marca para reconocerlas de un vistazo */
+.redes { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 24px; }
+.red {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 20px 0 16px;
+  border-radius: 999px; color: #fff; text-decoration: none; font-weight: 700; font-size: .95rem;
+  box-shadow: 0 10px 24px -12px rgba(0,0,0,.55);
+  transition: transform .14s var(--frena);
+}
+.red:active { transform: scale(.96); }
+.red.tiktok { background: #000; border: 1px solid rgba(255,255,255,.22); }
+.red.wa { background: #137A3C; }
+@media (hover: hover) and (pointer: fine) { .red:hover { transform: translateY(-2px); } }
 
 /* ---------- Entradas (solo con JS: sin JS todo se ve quieto y completo) ---------- */
 .js .foto img, .js .ficha > *, .js .anima { opacity: 0; transform: translateY(18px); transition: opacity .35s var(--frena), transform .45s var(--frena); }
